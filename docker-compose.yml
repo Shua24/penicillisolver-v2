@@ -49,7 +49,7 @@ services:
     environment:
       POSTGRES_DB: penicillisolver
       POSTGRES_USER: penicillisolver
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
     volumes:
       # postgres:18 moved its data directory. Mounting /var/lib/postgresql/data
       # is the pre-18 recipe and makes this container crash-loop with
